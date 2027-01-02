@@ -337,6 +337,20 @@ Number of pooler instances.
 
 ---
 
+## `pooler.priorityClassName`
+
+Name of the PriorityClass of the PgBouncer pods. When unset it uses `cluster.priorityClassName`, and when that is unset too, the default priority of the cluster.
+
+| Field | Value |
+| --- | --- |
+| Key | `dependencies.postgresql.operator.pooler.priorityClassName` |
+| Type | `string` |
+| Required | ❌ |
+| Helm `tpl` | ❌ |
+| Default | unset |
+
+---
+
 ## `pooler.parameters`
 
 PgBouncer settings, keyed by name.

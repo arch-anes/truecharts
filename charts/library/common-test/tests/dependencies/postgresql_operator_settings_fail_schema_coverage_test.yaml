@@ -67,11 +67,14 @@ tests:
           pooler:
             bogus: 1
             enabled: []
+            priorityClassName: 1
   asserts:
   - failedTemplate:
       errorPattern: 'at ''/dependencies/postgresql/operator/pooler'': additional properties ''bogus'' not allowed'
   - failedTemplate:
       errorPattern: 'at ''/dependencies/postgresql/operator/pooler/enabled'': got array'
+  - failedTemplate:
+      errorPattern: 'at ''/dependencies/postgresql/operator/pooler/priorityClassName'': got number, want string'
 
 - it: should fail on unknown keys and types in postgresql operator backups
   template: common.yaml

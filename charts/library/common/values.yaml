@@ -1904,6 +1904,9 @@ dependencies:
         # Whether the operator creates PodDisruptionBudgets, unset uses the operator default
         # enablePDB: true
 
+        # PriorityClass of the instance pods, unset uses the default priority of the cluster
+        # priorityClassName: ""
+
         ## set to configure the skipEmptyWalArchiveCheck annotation
         # skipEmptyWalArchiveCheck: true
         # # -- storage size for the data pvc's
@@ -2072,6 +2075,8 @@ dependencies:
         poolMode: session
         # -- Gets scaled to 0 if hibernation is true
         instances: 2
+        # PriorityClass of the PgBouncer pods, unset uses cluster.priorityClassName
+        # priorityClassName: ""
         # parameters:
         #   max_client_conn: "1000"
         #   default_pool_size: "25"

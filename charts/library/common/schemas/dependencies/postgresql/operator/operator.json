@@ -449,6 +449,10 @@
           "default": 2,
           "description": "Number of pooler instances."
         },
+        "priorityClassName": {
+          "type": "string",
+          "description": "Name of the PriorityClass of the PgBouncer pods. When unset it uses `cluster.priorityClassName`, and when that is unset too, the default priority of the cluster."
+        },
         "parameters": {
           "type": "object",
           "additionalProperties": {

@@ -101,3 +101,82 @@ tests:
             type: rw
             pgbouncer:
               poolMode: session
+
+  - it: should not render the pod template without a priorityClassName
+    set:
+      dependencies:
+        postgresql:
+          enabled: true
+          depconfig:
+            password: test-password
+          operator:
+            pooler:
+              enabled: true
+    asserts:
+      - documentIndex: 0
+        isKind:
+          of: Pooler
+      - documentIndex: 0
+        notExists:
+          path: spec.template
+
+  - it: should take the priorityClassName from the cluster
+    set:
+      dependencies:
+        postgresql:
+          enabled: true
+          depconfig:
+            password: test-password
+          operator:
+            cluster:
+              priorityClassName: databases
+            pooler:
+              enabled: true
+              createRO: true
+    asserts:
+      - documentIndex: 0
+        equal:
+          path: metadata.name
+          value: test-release-name-common-test-cnpg-main-pooler-rw
+      - documentIndex: 0
+        equal:
+          path: spec.template
+          value:
+            spec:
+              priorityClassName: databases
+              containers: []
+      - documentIndex: 1
+        equal:
+          path: metadata.name
+          value: test-release-name-common-test-cnpg-main-pooler-ro
+      - documentIndex: 1
+        equal:
+          path: spec.template
+          value:
+            spec:
+              priorityClassName: databases
+              containers: []
+
+  - it: should prefer the pooler priorityClassName over the cluster one
+    set:
+      dependencies:
+        postgresql:
+          enabled: true
+          depconfig:
+            password: test-password
+          operator:
+            cluster:
+              priorityClassName: databases
+            pooler:
+              enabled: true
+              createRO: true
+              priorityClassName: poolers
+    asserts:
+      - documentIndex: 0
+        equal:
+          path: spec.template.spec.priorityClassName
+          value: poolers
+      - documentIndex: 1
+        equal:
+          path: spec.template.spec.priorityClassName
+          value: poolers

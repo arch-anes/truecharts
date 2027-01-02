@@ -19,7 +19,9 @@
   {{/* Stop All */}}
   {{- if or $objectData.hibernate (include "tc.v1.common.lib.util.stopAll" $rootCtx) -}}
     {{- $instances = 0 -}}
-  {{- end }}
+  {{- end -}}
+
+  {{- $priorityClassName := $objectData.pooler.priorityClassName | default ($objectData.cluster | default dict).priorityClassName }}
 
 ---
 apiVersion: postgresql.cnpg.io/v1
@@ -44,6 +46,12 @@ spec:
     name: {{ $objectData.clusterName }}
   instances: {{ $instances }}
   type: {{ $objectData.pooler.type }}
+  {{- with $priorityClassName }}
+  template:
+    spec:
+      priorityClassName: {{ . | quote }}
+      containers: []
+  {{- end }}
   pgbouncer:
     poolMode: {{ $objectData.pooler.poolMode | default "session" }}
     {{/* https://cloudnative-pg.io/documentation/1.15/connection_pooling/#pgbouncer-configuration-options */}}
