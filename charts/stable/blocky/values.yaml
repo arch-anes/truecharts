@@ -4,7 +4,7 @@ image:
   tag: v0.39.0@sha256:2cf3aef8dded3d5d834685641ed87858abdca5057d54e138a397a67897bfbdd2
   pullPolicy: IfNotPresent
 k8sgatewayImage:
-  repository: codeberg.org/k8s-gateway/k8s_gateway
+  repository: codefloe.com/k8s-gateway/k8s_gateway
   pullPolicy: IfNotPresent
   tag: 1.12.1@sha256:bc5d29e1e9fb464d03593f077f5180e281c5b387df3bf78934b2f7d62912d4e8
 
