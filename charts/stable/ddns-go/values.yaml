@@ -2,7 +2,7 @@
 image:
   repository: ghcr.io/jeessy2/ddns-go
   pullPolicy: IfNotPresent
-  tag: v6.18.6@sha256:fd4819c69ef15b283503ad191fc0b075e5760df6ec8a76bda426e6655458353c
+  tag: v7.0.10@sha256:610ede8c8b7d0b99e694ebcf137befa41683b85f607347fa2bb9cb713309434c
 securityContext:
   container:
     readOnlyRootFilesystem: false
