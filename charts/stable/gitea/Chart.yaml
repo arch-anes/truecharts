@@ -9,7 +9,7 @@ annotations:
   trueforge.org/min_helm_version: "3.14"
   trueforge.org/train: stable
 apiVersion: v2
-appVersion: 28.5.0
+appVersion: 29.0.0
 dependencies:
   - name: common
     version: 32.21.0
@@ -41,5 +41,5 @@ sources:
   - https://github.com/go-gitea/gitea
   - https://github.com/trueforge-org/truecharts/tree/master/charts/stable/gitea
 type: application
-version: 28.5.0
+version: 29.0.0
 

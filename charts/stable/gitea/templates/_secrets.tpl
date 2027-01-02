@@ -70,7 +70,9 @@ secret:
 
       [security]
       INSTALL_LOCK = true
-      ALLOWED_HOST_LIST = {{ .Values.config.ALLOWED_HOST_LIST }}
+      {{- with .Values.config.ALLOWED_HOST_LIST }}
+      ALLOWED_HOST_LIST = {{ . }}
+      {{- end }}
       {{- range $catindex, $catvalue := .Values.customConfig }}
       {{- if eq $catvalue.name "security" }}
       {{- range $index, $value := $catvalue.keys }}
