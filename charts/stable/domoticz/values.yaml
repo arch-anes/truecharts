@@ -2,7 +2,7 @@
 image:
   repository: docker.io/domoticz/domoticz
   pullPolicy: IfNotPresent
-  tag: 2026.4@sha256:ece392300d055395cac0b4edea4451b31f765ff5339e5597ca77371be8d7e93a
+  tag: 2027.1@sha256:abf4c98e4398a45a0b4f154d5322af6337b76172c1449118e524c0a240594f5b
 securityContext:
   container:
     runAsNonRoot: false
@@ -29,6 +29,9 @@ workload:
           env:
             # Set default http port. Container also has SSL_PORT variable for SSL.
             WWW_PORT: "{{ .Values.service.main.ports.main.port }}"
+            # The image passes HOSTNAME as -vhostname. Kubernetes sets it to the pod name, which
+            # would change the authentication realm on every restart.
+            HOSTNAME: ""
             # Set userdata path to match previous linuxserver.io default
             EXTRA_CMD_ARG: "-userdata {{ .Values.persistence.config.mountPath }}"
 persistence:
