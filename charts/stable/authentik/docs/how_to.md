@@ -144,35 +144,22 @@ If everything was done properly above, you should have the Provider you created 
 
 ## Traefik ForwardAuth Setup
 
-Once `authentik` is setup and running, you must create a `forwardAuth` inside `Traefik` in order to use authentication with Traefik. For my purposes `auth` is what I used but as long as you remember it you're fine.
+The chart can create the Traefik `forwardAuth` middleware for the embedded outpost. Enable it in the `authentik` values:
 
 ```yaml
-middlewares:
-  forwardAuth:
-    - name: auth
-      address: http://authentik-http.authentik.svc.cluster.local:10230/outpost.goauthentik.io/auth/traefik
-      authResponseHeaders:
-        - X-authentik-username
-        - X-authentik-groups
-        - X-authentik-email
-        - X-authentik-name
-        # - authorization      # According to previous how_to to pass the HTTP-Basic headers from `authentik` to you application  (NOT TESTED)
-      trustForwardHeader: true
-
-## Other Available authResponseHeaders according upstream documentation: https://docs.goauthentik.io/docs/add-secure-apps/providers/proxy/server_traefik
-# - X-authentik-entitlements
-# - X-authentik-uid
-# - X-authentik-jwt
-# - X-authentik-meta-jwks
-# - X-authentik-meta-outpost
-# - X-authentik-meta-provider
-# - X-authentik-meta-app
-# - X-authentik-meta-version
+ingressMiddlewares:
+  traefik:
+    forward-auth:
+      enabled: true
 ```
+
+The address is built from the release, for example `http://authentik-http.authentik.svc.cluster.local:10230/outpost.goauthentik.io/auth/traefik`. The middleware is named `<fullname>-forward-auth`, which is `authentik-forward-auth` for a release named `authentik`.
+
+It passes these headers to the app by default: `X-authentik-username`, `X-authentik-groups`, `X-authentik-entitlements`, `X-authentik-email`, `X-authentik-name` and `X-authentik-uid`. To change them, set `ingressMiddlewares.traefik.forward-auth.data.authResponseHeaders`. The other headers are listed in the [upstream documentation](https://docs.goauthentik.io/docs/add-secure-apps/providers/proxy/server_traefik).
 
 ## Add Traefik forwardAuth to Charts
 
-- Once that is done all you need to add the `middleware` to your Charts under the `Ingress section`, as in my case it's called `auth`.
+Add the middleware to the ingress of each chart. It lives in the `authentik` namespace, so set `namespace` and `expandObjectName: false`:
 
 ```yaml
 ingress:
@@ -182,9 +169,16 @@ ingress:
       traefik:
         enabled: true
         middlewares:
-          - name: auth
-            namespace: traefik
+          - name: authentik-forward-auth
+            namespace: authentik
+            expandObjectName: false
 ```
+
+:::note
+
+An `Ingress`, as in the example above, can use a middleware from another namespace by default. Only Traefik `IngressRoute` resources need `providers.kubernetesCRD.allowCrossNamespace` for this.
+
+:::
 
 ## Verification it works
 
