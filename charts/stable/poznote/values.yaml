@@ -2,7 +2,7 @@
 image:
   repository: ghcr.io/timothepoznanski/poznote
   pullPolicy: IfNotPresent
-  tag: 7.9.0-rootless@sha256:92a7e2a339c29a9b5acbf840337709a9eed63a341ad86745e9cbdbd48aa23361
+  tag: 7.9.1-rootless@sha256:512d8b7a9ac402b8f1038849c4003ca1a61bb6b682ef4b87f0563137a2d08968
 
 service:
   main:
