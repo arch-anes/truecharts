@@ -717,7 +717,7 @@ postgresql18Image:
 # -- Image of the clickhouse dependency (see [dependencies.clickhouse])
 clickhouseImage:
   repository: oci.trueforge.org/containerforge/clickhouse
-  tag: "26.12.14.7@sha256:59ab94b671b4085f688098e7441ee35c00eec1712aab25d763755c9b3258b88b"
+  tag: "26.12.15.4@sha256:eadcee58dd4ced1b1f39834c70e3e697c1aee0ec838b2dcd8cb6726eb4cdefdd"
   pullPolicy: IfNotPresent
 
 # -- Image of the mariadb dependency (see [dependencies.mariadb])
